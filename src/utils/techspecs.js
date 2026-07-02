@@ -237,9 +237,37 @@ function getLocalFallback(query) {
   return null;
 }
 
+function getLocalPCSpecs(query) {
+  const isPC = /\b(pc|escritorio|gamer|compact|edition|armado)\b/i.test(query);
+  
+  if (!isPC) return null;
+
+  const cpu = query.match(/(Intel Core i\d+|AMD Ryzen \d+|Ryzen \d+\s?\d*[XG]?)/i);
+  const ram = query.match(/(\d+\s?GB\s?RAM)/i);
+  const gpu = query.match(/(RTX\s?\d{4}(?:\s?(?:Ti|SUPER))?|GTX\s?\d{4}(?:\s?(?:Ti|SUPER))?|RX\s?\d{4}(?:\s?XT)?)/i);
+  const storage = query.match(/((?:SSD|HDD|NVMe)?\s?\d+\s?(?:GB|TB)\s?(?:SSD|HDD|NVMe)?)/i);
+
+  if (cpu || ram || gpu || storage) {
+    return {
+      name: "Especificaciones del Equipo",
+      category: "PC Armado",
+      specs: {
+        "Procesador": cpu ? cpu[1] : "Consultar descripción",
+        "Memoria RAM": ram ? ram[1] : "Consultar descripción",
+        "Tarjeta Gráfica": gpu ? gpu[1] : (query.toLowerCase().includes('igpu') || query.toLowerCase().includes('integrados') ? "Gráficos Integrados" : "No especificada"),
+        "Almacenamiento": storage ? storage[1].trim() : "Consultar descripción",
+      }
+    };
+  }
+  return null;
+}
+
 export async function fetchSpecsByQuery(query) {
   const cleanQuery = String(query ?? '').trim();
   if (!cleanQuery) return null;
+
+  const pcSpecs = getLocalPCSpecs(cleanQuery);
+  if (pcSpecs) return pcSpecs;
 
   const localFallback = getLocalFallback(cleanQuery);
   if (localFallback) return localFallback;

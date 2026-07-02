@@ -12,7 +12,7 @@ export default function ProductItem({ item, onEdit, onDelete }) {
     if (next && !specs) {
       setLoading(true);
       try {
-        const res = await fetchSpecsByQuery(item.title || item.id);
+        const res = await fetchSpecsByQuery([item.title, item.description].filter(Boolean).join(' '));
         setSpecs(res);
       } catch (e) {
         setSpecs(null);

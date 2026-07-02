@@ -22,7 +22,7 @@ const seedProducts = [
   { id: 'o3', title: 'PC Gaming Storm', image: '/images/PC3.png', description: 'Intel Core i7, 32GB RAM, RTX 3070, SSD 1TB.', price: '$1.780.000' },
   { id: 'o4', title: 'PC Creator Pro', image: '/images/PC4.png', description: 'Ryzen 7, 32GB RAM, RX 6700 XT, SSD 2TB.', price: '$1.690.000' },
   { id: 'o5', title: 'PC Compact Elite', image: '/images/PC5.png', description: 'Intel Core i5, 16GB RAM, RX 7600, SSD 512GB.', price: '$1.320.000' },
-  { id: 'o6', title: 'PC Hatsune Miku Edition', image: '/images/PC HATSUNE MIKU.png', description: 'Edición temática con gran rendimiento.', price: '$1.990.000' }
+  { id: 'o6', title: 'PC Hatsune Miku Edition', image: '/images/PC HATSUNE MIKU.png', description: 'Edición temática de alto rendimiento. Intel Core i7, 32GB RAM, RTX 4070, SSD 2TB.', price: '$1.990.000' }
 ];
 
 export function getProducts() {
